@@ -1,0 +1,54 @@
+
+
+class Aluno:
+    def __init__(self, nome, nota):
+        self.nome = nome
+        self.nota = nota
+
+
+class Turma:
+    def __init__(self, nome_turma=""):
+        self.alunos = []
+        self.turma = nome_turma
+
+    def adicionar_aluno(self, aluno):
+        self.alunos.append(aluno)
+
+    def notas(self):
+        return [aluno.nota for aluno in self.alunos]
+
+    def media_turma(self):
+        notas = self.notas()
+        if not notas:
+            return 0
+        return sum(notas) / len(notas)
+
+    def melhor_nota(self):
+        if not self.alunos:
+            return None
+
+        melhor = self.alunos[0]
+        for aluno in self.alunos[1:]:
+            if aluno.nota > melhor.nota:
+                melhor = aluno
+        return melhor
+
+    def exibir_turma(self):
+        print(f"Turma: {self.turma}")
+        for aluno in self.alunos:
+            print(f"Aluno: {aluno.nome} | Nota: {aluno.nota}")
+
+
+# Exemplo para executar
+turma = Turma("Python")
+turma.adicionar_aluno(Aluno("Ana", 8))
+turma.adicionar_aluno(Aluno("Bruno", 10))
+turma.adicionar_aluno(Aluno("Carla", 6))
+
+turma.exibir_turma()
+print(f"Média da turma: {turma.media_turma()}")
+
+melhor = turma.melhor_nota()
+print(f"Maior nota: {melhor.nota} ({melhor.nome})")
+
+
